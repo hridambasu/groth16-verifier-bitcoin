@@ -1,2 +1,3 @@
-# grail-
-groth16 
+# grail
+
+groth16 verifier 
