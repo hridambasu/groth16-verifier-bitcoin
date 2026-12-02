@@ -15,6 +15,20 @@ exclude = [".github/"]
 default = ["std"]
 # Implements `std::error::Error` for the error type.
 std = []
+# Parsing of snarkjs `verification_key.json`, `proof.json` and `public.json` files.
+json = ["std", "dep:serde", "dep:serde_json"]
+# The `grail` command-line verifier.
+cli = ["json", "dep:clap"]
+
+[dependencies]
+serde = { version = "1", features = ["derive"], optional = true }
+serde_json = { version = "1", optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
+
+[[bin]]
+name = "grail"
+path = "src/bin/grail.rs"
+required-features = ["cli"]
 
 [package.metadata.docs.rs]
 all-features = true

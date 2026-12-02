@@ -5,9 +5,10 @@
 //! verifier itself are all implemented in this crate, with no runtime
 //! dependencies and `no_std` support.
 //!
-//! It accepts proofs from any Groth16 prover for BN254 and speaks the EVM
-//! byte encoding used by the `ecPairing` precompile and by Solidity verifier
-//! contracts.
+//! It accepts proofs from any Groth16 prover for BN254 (the test suite uses
+//! proofs made by snarkjs and by arkworks), reads snarkjs JSON files, and
+//! speaks the EVM byte encoding used by the `ecPairing` precompile and by
+//! Solidity verifier contracts.
 //!
 //! ## Verifying a proof
 //!
@@ -37,7 +38,8 @@
 //! # Ok::<(), grail::Error>(())
 //! ```
 //!
-//! Proofs and inputs can be read from EVM-encoded bytes with
+//! Keys, proofs and inputs can be read from snarkjs JSON files with the
+//! `snarkjs` module (feature `json`), or from EVM-encoded bytes with
 //! [`Proof::from_bytes`], [`G1Affine::from_bytes`], [`G2Affine::from_bytes`]
 //! and [`Fr::from_be_bytes`].
 //!
@@ -47,10 +49,13 @@
 //! - [`curve`]: G1 and G2 in affine and Jacobian coordinates.
 //! - [`pairing`](mod@pairing): Miller loop, final exponentiation and GT.
 //! - [`groth16`]: verifying keys, proofs and verification.
+//! - `snarkjs`: parsers for snarkjs JSON files (feature `json`).
 //!
 //! ## Feature flags
 //!
 //! - `std` (default): implements `std::error::Error` for [`Error`].
+//! - `json`: the `snarkjs` module.
+//! - `cli`: the `grail` command-line verifier.
 //!
 //! ## Security
 //!
@@ -71,6 +76,9 @@ mod error;
 pub mod field;
 pub mod groth16;
 pub mod pairing;
+#[cfg(feature = "json")]
+#[cfg_attr(docsrs, doc(cfg(feature = "json")))]
+pub mod snarkjs;
 
 pub use curve::{G1Affine, G1Projective, G2Affine, G2Projective};
 pub use error::Error;
