@@ -1,0 +1,21 @@
+[package]
+name = "grail"
+version = "0.1.0"
+edition = "2021"
+authors = ["Hridam Basu <hridam.basu@gmail.com>"]
+description = "A Groth16 verifier for BN254 with the field tower, curve arithmetic and optimal ate pairing implemented from scratch"
+license = "MIT"
+repository = "https://github.com/hridambasu/grail"
+readme = "README.md"
+keywords = ["groth16", "zk-snark", "bn254", "pairing", "zero-knowledge"]
+categories = ["cryptography", "no-std", "command-line-utilities"]
+exclude = [".github/"]
+
+[features]
+default = ["std"]
+# Implements `std::error::Error` for the error type.
+std = []
+
+[package.metadata.docs.rs]
+all-features = true
+rustdoc-args = ["--cfg", "docsrs"]
